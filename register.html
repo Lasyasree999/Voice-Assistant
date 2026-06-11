@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create your VoiceExec account and start executing with your voice.">
+  <title>Register — VoiceExec</title>
+  <link rel="stylesheet" href="/static/css/main.css?v=1.0.1">
+  <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/9117/9117759.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <div class="logo">🎙️ VoiceExec</div>
+      <h2>Create Account</h2>
+      <p class="auth-subtitle">Get started with voice-powered productivity</p>
+
+      <div class="form-group">
+        <label class="form-label" for="username">Username</label>
+        <input class="input" id="username" placeholder="johndoe">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="full_name">Full Name</label>
+        <input class="input" id="full_name" placeholder="John Doe">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="email">Email</label>
+        <input class="input" id="email" type="email" placeholder="you@example.com">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <input class="input" id="password" type="password" placeholder="••••••••">
+      </div>
+
+      <button class="btn btn-primary" onclick="register()">Create Account</button>
+
+      <p id="msg" style="text-align:center; margin-top: 1.25rem; font-size: 0.88rem;"></p>
+
+      <div class="auth-footer">
+        Already registered? <a href="/login">Login here</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/app.js?v=1.0.1"></script>
+  <script>
+    async function register() {
+      const msg = document.getElementById('msg');
+      msg.innerHTML = '';
+      const body = {
+        username: document.getElementById('username').value,
+        full_name: document.getElementById('full_name').value,
+        email: document.getElementById('email').value,
+        password: document.getElementById('password').value
+      };
+      const res = await fetch('/api/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      const raw = await res.text();
+      let data;
+      try { data = JSON.parse(raw) } catch {
+        msg.innerHTML = '<span class="error">' + raw + '</span>';
+        return;
+      }
+      if (!res.ok) {
+        msg.innerHTML = '<span class="error">' + (data.detail || 'Registration failed') + '</span>';
+        if ((data.detail || '').includes('Already')) setTimeout(() => location.href = '/login', 1000);
+        return;
+      }
+      msg.innerHTML = '<span class="success">Account created. Redirecting to login...</span>';
+      setTimeout(() => location.href = '/login', 800);
+    }
+  </script>
+
+</body>
+</html>

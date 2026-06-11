@@ -1,0 +1,63 @@
+<button class="sidebar-toggle" id="sidebarToggle">☰</button>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<nav class="sidebar" id="sidebarNav">
+  <a class="sidebar-logo" href="/dashboard">
+    <div class="logo-icon">🎙️</div>
+    <div class="logo-text">VoiceExec<span>AI Assistant</span></div>
+  </a>
+
+  <div class="sidebar-nav">
+    <div class="nav-section-label">Core</div>
+    <a class="nav-link" href="/dashboard" id="nav-dashboard">
+      <span class="nav-icon">📊</span>
+      <span>Dashboard</span>
+    </a>
+    <a class="nav-link" href="/voice" id="nav-voice">
+      <span class="nav-icon">🎙️</span>
+      <span>Voice Assistant</span>
+    </a>
+    
+    <div class="nav-section-label">Management</div>
+    <a class="nav-link" href="/tasks" id="nav-tasks">
+      <span class="nav-icon">✅</span>
+      <span>Tasks</span>
+    </a>
+    <a class="nav-link" href="/reminders" id="nav-reminders">
+      <span class="nav-icon">🔔</span>
+      <span>Reminders</span>
+    </a>
+    <a class="nav-link" href="/documents" id="nav-documents">
+      <span class="nav-icon">📄</span>
+      <span>Documents</span>
+    </a>
+    <a class="nav-link" href="/workflows" id="nav-workflows">
+      <span class="nav-icon">⚡</span>
+      <span>Workflows</span>
+    </a>
+
+    <div class="nav-section-label">System</div>
+    <a class="nav-link" href="/analytics" id="nav-analytics">
+      <span class="nav-icon">📈</span>
+      <span>Analytics</span>
+    </a>
+    <a class="nav-link" href="/history" id="nav-history">
+      <span class="nav-icon">🕐</span>
+      <span>History</span>
+    </a>
+  </div>
+
+  <div class="sidebar-footer">
+    <div class="sidebar-user" onclick="location.href='/profile'">
+      <div class="user-avatar" id="sidebarUserAvatar">?</div>
+      <div class="user-info">
+        <div class="user-name" id="sidebarUserName">Loading...</div>
+        <div class="user-role" id="sidebarUserEmail">...</div>
+      </div>
+    </div>
+    <a class="nav-link" href="/logout" onclick="API.clear()">
+      <span class="nav-icon">🚪</span>
+      <span>Logout</span>
+    </a>
+  </div>
+</nav>

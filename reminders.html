@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VoiceExec Reminders — Set and manage your voice-created reminders.">
+  <title>Reminders — VoiceExec</title>
+  <link rel="stylesheet" href="/static/css/main.css?v=1.0.1">
+  <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/9117/9117759.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ══ SIDEBAR ══ -->
+  {% include 'sidebar.html' %}
+
+  <!-- ══ MAIN ══ -->
+  <div class="main-content">
+    <!-- Topbar -->
+    <div class="topbar">
+      <div class="topbar-title">🔔 Reminders</div>
+      <div class="topbar-right">
+        <a href="/voice" class="btn btn-primary btn-sm">🎙️ Voice Assistant</a>
+      </div>
+    </div>
+
+    <div class="page-inner">
+      <div class="page-header slide-up" style="animation-delay: 0s;">
+        <h1>Reminders</h1>
+        <p>Set alarms and manage time-critical notifications. Keep this page open to hear triggers.</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.5rem; align-items: start;" class="slide-up">
+        
+        <!-- Add reminder card -->
+        <div class="card">
+          <h3 style="margin-bottom: 1.5rem;">New Reminder</h3>
+
+          <div class="form-group">
+            <label class="form-label" for="rtitle">Title</label>
+            <input type="text" id="rtitle" class="input" placeholder="Daily meeting with team">
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;">
+            <div class="form-group">
+              <label class="form-label" for="rdate">Date</label>
+              <input type="text" id="rdate" class="input" placeholder="today">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="rtime">Time</label>
+              <input type="text" id="rtime" class="input" placeholder="10:00 AM">
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 0.75rem; margin-top: 1rem;">
+            <button class="btn btn-ghost" onclick="enableAlarmSound()">🔊 Enable Alarm Sound</button>
+            <button class="btn btn-primary" onclick="addReminder()">Set Reminder</button>
+          </div>
+        </div>
+
+        <!-- Reminders list card -->
+        <div>
+          <h2 style="font-size: 1.25rem; font-weight:700; margin-bottom:1rem;">Your Reminders</h2>
+          <div id="list">
+            <p class="loading-text">Loading reminders</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/app.js?v=1.0.1"></script>
+  <script>initApp();</script>
+  <script src="/static/js/reminders.js?v=7"></script>
+
+</body>
+</html>

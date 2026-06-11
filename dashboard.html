@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VoiceExec Dashboard — Overview of your tasks, reminders, and productivity.">
+  <title>Dashboard — VoiceExec</title>
+  <link rel="stylesheet" href="/static/css/main.css?v=1.0.1">
+  <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/9117/9117759.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ══ SIDEBAR ══ -->
+  {% include 'sidebar.html' %}
+
+  <!-- ══ MAIN ══ -->
+  <div class="main-content">
+    <!-- Topbar -->
+    <div class="topbar">
+      <div class="topbar-title">📊 Dashboard</div>
+      <div class="topbar-right">
+        <a href="/voice" class="btn btn-primary btn-sm">🎙️ Voice Assistant</a>
+      </div>
+    </div>
+
+    <div class="page-inner">
+      <div class="page-header slide-up" style="animation-delay: 0s;">
+        <h1 id="welcomeText">👋 Welcome Back</h1>
+        <p>Here's an overview of your productivity today.</p>
+      </div>
+
+      <div class="stat-row slide-up" id="stats" style="animation-delay: 0.05s;">
+        <p class="loading-text">Loading dashboard statistics</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/app.js?v=1.0.1"></script>
+  <script>
+    initApp();
+
+    (async () => {
+      const welcomeText = document.getElementById('welcomeText');
+      const user = API.user();
+      if (user) {
+        welcomeText.textContent = `👋 Welcome Back, ${user.full_name || user.username || 'User'}`;
+      }
+
+      try {
+        const d = await API.get('/api/analytics/dashboard');
+        document.getElementById('stats').innerHTML = `
+          <div class="stat-card" style="--accent-bar:linear-gradient(90deg,var(--accent),#0099cc)">
+            <span class="stat-icon">✅</span>
+            <div class="stat-val" id="valTasks">${d.total_tasks}</div>
+            <div class="stat-lbl">Total Tasks</div>
+          </div>
+          <div class="stat-card" style="--accent-bar:linear-gradient(90deg,var(--warning),#f97316)">
+            <span class="stat-icon">🔔</span>
+            <div class="stat-val" id="valReminders">${d.pending_reminders}</div>
+            <div class="stat-lbl">Pending Reminders</div>
+          </div>
+          <div class="stat-card" style="--accent-bar:linear-gradient(90deg,var(--primary-light),var(--primary))">
+            <span class="stat-icon">📄</span>
+            <div class="stat-val" id="valDocs">${d.total_documents}</div>
+            <div class="stat-lbl">Documents</div>
+          </div>
+          <div class="stat-card" style="--accent-bar:linear-gradient(90deg,var(--success),#00b347)">
+            <span class="stat-icon">⚡</span>
+            <div class="stat-val" id="valScore">${d.productivity_score}</div>
+            <div class="stat-lbl">Productivity Score</div>
+          </div>
+        `;
+      } catch (err) {
+        document.getElementById('stats').innerHTML = `
+          <div class="card" style="grid-column: 1 / -1;">
+            <p>Failed to load dashboard data.</p>
+            <pre>${err.message}</pre>
+          </div>
+        `;
+      }
+    })();
+  </script>
+
+</body>
+</html>

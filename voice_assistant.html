@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VoiceExec Voice Assistant — Speak commands and let AI execute them.">
+  <title>Voice Assistant — VoiceExec</title>
+  <link rel="stylesheet" href="/static/css/main.css?v=1.0.1">
+  <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/9117/9117759.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ══ SIDEBAR ══ -->
+  {% include 'sidebar.html' %}
+
+  <!-- ══ MAIN ══ -->
+  <div class="main-content">
+    <!-- Topbar -->
+    <div class="topbar">
+      <div class="topbar-title">🎙️ Voice Assistant</div>
+      <div class="topbar-right">
+        <a href="/dashboard" class="btn btn-ghost btn-sm">📊 Dashboard</a>
+      </div>
+    </div>
+
+    <div class="page-inner">
+      <div class="page-header slide-up" style="animation-delay: 0s;">
+        <h1>Voice Control Center</h1>
+        <p>Speak naturally to create tasks, reminders, workflows, or save custom notes.</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.5rem; align-items: start;" class="slide-up">
+        
+        <!-- Controls card -->
+        <div class="card" style="text-align: center; display: flex; flex-direction: column; align-items: center;">
+          <h3 style="margin-bottom: 1.5rem;">Voice Command Input</h3>
+
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+            <button class="btn-mic" id="micBtn" onclick="toggleVoiceRecording()" title="Start Voice Command">
+              🎙️
+            </button>
+            <div id="micStatus" style="font-size: 0.82rem; color: var(--text-secondary); font-weight: 500;">
+              Click microphone to speak command
+            </div>
+          </div>
+
+          <div class="voice-controls" style="justify-content: center; width: 100%;">
+            <button class="btn btn-ghost btn-sm" id="startNoteBtn" onclick="toggleNotesRecording()">
+              📝 Record Notes
+            </button>
+            <button class="btn btn-primary btn-sm" id="stopNoteBtn" onclick="saveNoteRecording()" style="display:none; background: linear-gradient(135deg, var(--accent), #00b8d4); border-color: transparent;">
+              💾 Stop & Save Note
+            </button>
+          </div>
+
+          <textarea id="command" placeholder="Speak command or type text here..."></textarea>
+
+          <div style="margin-top: 1.25rem; width: 100%;">
+            <button class="btn btn-primary" onclick="processCommand()" style="width:100%; justify-content: center;">
+              ⚡ Execute AI Action
+            </button>
+          </div>
+        </div>
+
+        <!-- Output card -->
+        <div class="card" style="min-height: 480px;">
+          <h3>AI Action Response</h3>
+          <div id="output" style="margin-top: 1rem;">
+            <p class="muted">Your voice transcripts and AI execution results will show up here after processing.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/app.js?v=1.0.1"></script>
+  <script>initApp();</script>
+  <script src="/static/js/voice.js"></script>
+  <script>
+    let isRecordingVoice = false;
+    let isRecordingNotes = false;
+
+    function toggleVoiceRecording() {
+      const btn = document.getElementById('micBtn');
+      const status = document.getElementById('micStatus');
+
+      if (isRecordingNotes) {
+        alert("Please stop recording notes first.");
+        return;
+      }
+
+      if (!isRecordingVoice) {
+        startVoice();
+        btn.classList.add('recording');
+        status.innerHTML = '<span style="color: var(--accent);">Listening... Click to stop</span>';
+        isRecordingVoice = true;
+      } else {
+        stopVoice();
+        btn.classList.remove('recording');
+        status.textContent = 'Click microphone to speak command';
+        isRecordingVoice = false;
+      }
+    }
+
+    function toggleNotesRecording() {
+      if (isRecordingVoice) {
+        alert("Please stop voice command recording first.");
+        return;
+      }
+
+      const btn = document.getElementById('micBtn');
+      const status = document.getElementById('micStatus');
+      const startBtn = document.getElementById('startNoteBtn');
+      const stopBtn = document.getElementById('stopNoteBtn');
+
+      startNotes();
+      btn.classList.add('recording');
+      status.innerHTML = '<span style="color: var(--primary-light);">Recording voice notes...</span>';
+      startBtn.style.display = 'none';
+      stopBtn.style.display = 'inline-flex';
+      isRecordingNotes = true;
+    }
+
+    async function saveNoteRecording() {
+      const btn = document.getElementById('micBtn');
+      const status = document.getElementById('micStatus');
+      const startBtn = document.getElementById('startNoteBtn');
+      const stopBtn = document.getElementById('stopNoteBtn');
+
+      btn.classList.remove('recording');
+      status.textContent = 'Click microphone to speak command';
+      startBtn.style.display = 'inline-flex';
+      stopBtn.style.display = 'none';
+      isRecordingNotes = false;
+      
+      await stopNotes();
+    }
+  </script>
+
+</body>
+</html>

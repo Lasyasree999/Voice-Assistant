@@ -1,0 +1,1 @@
+from backend.services.speech_service import speech_service

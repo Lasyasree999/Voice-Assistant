@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VoiceExec Workflows — Manage your automated workflows.">
+  <title>Workflows — VoiceExec</title>
+  <link rel="stylesheet" href="/static/css/main.css?v=1.0.1">
+  <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/9117/9117759.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ══ SIDEBAR ══ -->
+  {% include 'sidebar.html' %}
+
+  <!-- ══ MAIN ══ -->
+  <div class="main-content">
+    <!-- Topbar -->
+    <div class="topbar">
+      <div class="topbar-title">⚡ Workflows</div>
+      <div class="topbar-right">
+        <a href="/voice" class="btn btn-primary btn-sm">🎙️ Voice Assistant</a>
+      </div>
+    </div>
+
+    <div class="page-inner">
+      <div class="page-header slide-up" style="animation-delay: 0s;">
+        <h1>Automated Workflows</h1>
+        <p>Integrate your voice inputs directly with external automations and Zapier webhooks.</p>
+      </div>
+
+      <div id="list" class="slide-up" style="animation-delay: 0.05s;">
+        <p class="loading-text">Loading workflows</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/app.js?v=1.0.1"></script>
+  <script>
+    initApp();
+    (async () => {
+      try {
+        const rows = await API.get('/api/workflows/');
+        document.getElementById('list').innerHTML = rows.map(w => {
+          const statusCls = w.status === 'completed' || w.status === 'success' || w.status === 'active' ? 'pill-success' : (w.status === 'failed' || w.status === 'inactive' ? 'pill-danger' : '');
+          return `
+            <div class="card">
+              <h3>⚙️ ${w.workflow_name}</h3>
+              <p style="margin-top: 0.5rem;"><b>Type:</b> ${w.workflow_type}</p>
+              <p style="margin-top: 0.25rem;"><b>Trigger command:</b> ${w.trigger_command || 'No trigger command'}</p>
+              <p style="margin-top: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                <b>Status:</b>
+                <span class="pill ${statusCls}">${w.status}</span>
+              </p>
+            </div>
+          `;
+        }).join('') || `
+          <div class="card">
+            <div class="empty-state">
+              <div class="empty-state-icon">⚙️</div>
+              <p>No workflows created yet.</p>
+            </div>
+          </div>
+        `;
+      } catch (err) {
+        document.getElementById('list').innerHTML = `
+          <div class="card">
+            <p>Failed to load workflows.</p>
+            <pre>${err.message}</pre>
+          </div>
+        `;
+      }
+    })();
+  </script>
+
+</body>
+</html>
